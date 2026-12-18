@@ -15,7 +15,7 @@ export const POST = async (request:NextRequest) => {
     const donations_type = donation_type.trim();
     //const raws= await pool.query('SELECT uuid FROM users WHERE uuid=?',[user_id]);
 
-    const result = await pool.query('INSERT INTO donations (donor_id, donation_type, place_of_donation, donated_to, amount,donated_at) VALUES (?, ?, ?, ?, ?,?)',
+    const result = await pool.query('INSERT INTO donations (donor_id, donation_type, place_of_donation, donated_to, amount, donated_at) VALUES (?, ?, ?, ?, ?,?)',
          [user_id, donations_type, hospital, donated_to, amount, donated_at]);
 
     return NextResponse.json({message: 'Donation record created successfully', result});

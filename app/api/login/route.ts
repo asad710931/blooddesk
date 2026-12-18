@@ -36,7 +36,7 @@ console.log("Received data:", data); // Log the received data for debugging
           path: '/',
           maxAge: 60 * 60 * 24*7, // 7 day
         });
-        pool.query('UPDATE users SET last_login=?,latitude=?,longitude=? WHERE uuid=?',[last_log_date,latitude,longitude,uuid]);
+        pool.query('UPDATE users SET last_login=NOW(), latitude=?, longitude=? WHERE uuid=?',[latitude,longitude,uuid]);
         attempt=0;
         return NextResponse.json({ message: "Login successful", uuid: uuid }, { status: 200 });
       } else {

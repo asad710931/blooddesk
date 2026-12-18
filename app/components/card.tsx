@@ -11,7 +11,7 @@ interface DonorCardProps {
   ref?: React.RefObject<HTMLDivElement>;
 }
 export default function DonorCard({name, bloodGroup, contact, uuid }: DonorCardProps) {
-  const url='https://blooddesk.vercel.app/'
+  const url='https://blooddesk.vercel.app'
   const { SVG } = useQRCode();
 //bg-linear-to-r from-red-700 via-pink-500 to-red-600
   return (

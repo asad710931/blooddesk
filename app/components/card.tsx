@@ -60,11 +60,11 @@ export default function DonorCard({name, bloodGroup, contact, uuid }: DonorCardP
     </div>
     <div className=" flex text-[#ffffff] text-xs font-semibold mt-1 text-center justify-center items-center text-shadow-md">
       <a
-        href="https://donordesk.com.bd"
+        href={url}
         className="lowercase px-0 rounded mt-2.5 inline-block h-6 text-center justify-center items-center"
         // style={{borderRadius:"0.25rem",backgroundColor:'white', color: "#196cf2",textShadow: "1px 1px 2px rgb(255, 255, 255)",paddingBottom:"0.25em", paddingTop:"0.0em", lineHeight: "1" }}
       >
-        https://donordesk.com.bd
+        {url}
       </a>
     </div>
   </div>
@@ -99,11 +99,11 @@ export default function DonorCard({name, bloodGroup, contact, uuid }: DonorCardP
       </p>
     <div className=" flex text-[#ffffff] text-xs font-semibold mt-1 text-center justify-center items-center text-shadow-md">
       <a
-        href="https://donordesk.com.bd"
+        href={url}
         className="lowercase px-0 rounded mt-2.5 inline-block h-6 text-center justify-center items-center"
         // style={{borderRadius:"0.25rem",backgroundColor:'white', color: "#196cf2",textShadow: "1px 1px 2px rgb(255, 255, 255)",paddingBottom:"0.25em", paddingTop:"0.0em", lineHeight: "1" }}
       >
-        https://donordesk.com.bd
+        {url}
       </a>
     </div>
     </div>

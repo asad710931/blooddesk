@@ -11,8 +11,13 @@ interface useRow extends RowDataPacket{
 
 export const POST = async (request: NextRequest) => {
   const data = await request.json();
+  const city = request.headers.get("x-vercel-ip-city") || "";
+  const state = request.headers.get("x-vercel-ip-country-region") || "";
+  const country = request.headers.get("x-vercel-ip-country") || "";
+ // const latitude = request.headers.get("x-vercel-ip-latitude") || "";
+ // const longitude = request.headers.get("x-vercel-ip-longitude") || "";
   console.log(data);
-  const { name, contact_number, blood_group, password,city,state,country,latitude,longitude } = data;
+  const { name, contact_number, blood_group, password,latitude,longitude } = data;
 
   try {
 

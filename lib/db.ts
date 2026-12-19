@@ -17,8 +17,10 @@ const pool = globalForDb.mysqlPool || mysql.createPool({
     rejectUnauthorized: false, // enforce SSL — required for RDS
   },
   waitForConnections: true,
-  connectionLimit: 10,
+  connectionLimit: 5, // Keep low for serverless functions
   queueLimit: 0,
+  connectTimeout: 10000, // 10 seconds timeout
+  enableKeepAlive: true,
 });
 
 if (process.env.NODE_ENV !== 'production') {

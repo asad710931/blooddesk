@@ -157,7 +157,7 @@ export const SingUp = () => {
     };
 
     return (
-        <div className='w-full'>
+        <div>
             <BiUserPlus size={100} color='red' className='m-auto mb-0' />
             <h1 className='text-2xl font-bold text-center mb-1'>Create Your Account</h1>
             <div className='w-full'>

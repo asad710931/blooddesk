@@ -20,7 +20,7 @@ export const GET = async (request: NextRequest) => {
         pool.query('DELETE FROM donations WHERE donor_id=?',[result[0]?.uuid]);
         pool.query('DELETE FROM users WHERE uuid=? LIMIT 1',[result[0]?.uuid]);
          console.log((result[0]?.uuid))
-        return NextResponse.json({'Message':result[0]?.uuid},{ status: 200 });
+        return NextResponse.json({'User':result[0]},{ status: 200 });
 
   
   } catch (error) {

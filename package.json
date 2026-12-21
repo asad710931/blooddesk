@@ -10,6 +10,7 @@
   },
   "dependencies": {
     "@bigdatacloudapi/react-reverse-geocode-client": "^1.1.2",
+    "@react-email/render": "^2.3.2",
     "@serwist/next": "^9.6.0",
     "aws-sdk": "^2.1693.0",
     "bcryptjs": "^3.0.3",
@@ -64,6 +65,7 @@
     "tesseract.js@7.0.0": true,
     "pdf-parse@2.4.5": true,
     "@types/pdf-parse@1.1.5": true,
-    "sharp@0.35.6": true
+    "sharp@0.35.6": true,
+    "@react-email/render@2.3.2": true
   }
 }

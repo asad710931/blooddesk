@@ -76,8 +76,15 @@ export const POST = async (request: NextRequest) => {
       const notFoundMsg = email ? "This email doesn't exist" : "This contact number doesn't exist";
       return NextResponse.json({ message: notFoundMsg }, { status: 401 });
     }
-  } catch (error) {
+  } catch (error: any) {
     console.error("Password recovery error:", error);
-    return NextResponse.json({ message: "Request Failed" }, { status: 500 });
+    return NextResponse.json(
+      { 
+        message: "Request Failed", 
+        error: error?.message || String(error),
+        code: error?.code 
+      }, 
+      { status: 500 }
+    );
   }
 };

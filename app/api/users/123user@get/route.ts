@@ -17,7 +17,7 @@ export const POST = async (request: NextRequest) => {
     const [user] = await pool.query<(RowDataPacket & {latitude:Number,longitude:Number,state:string,country:string })[]>("SELECT * FROM users WHERE uuid=? LIMIT 1",[user_id]);
    
     if(filter==='default'){
-      const [rows] = await pool.query("SELECT * FROM users WHERE visibility='yes' AND active='1' ORDER BY created_at DESC LIMIT 100");
+      const [rows] = await pool.query("SELECT * FROM users WHERE visibility='yes' AND active='1' ORDER BY RAND() LIMIT 100");
       return NextResponse.json(rows, { status: 200 });
     }
     if (!user_id && filter=='nearest'){

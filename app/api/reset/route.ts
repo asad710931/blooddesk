@@ -17,9 +17,9 @@ export const POST = async (request: NextRequest) => {
   const { contact_number, email } = data;
 
   try {
-    const emailClean = email?.trim().toLowerCase() || "";
-    const ContactClean = contact_number?.trim() || "";
-    const queryField = emailClean ? "email" : "contact_number";
+    const emailClean = email?.trim().toLowerCase() || '';
+    const ContactClean = contact_number?.trim() || '';
+    const queryField = emailClean ? 'email' : 'contact_number';
     const queryValue = emailClean || ContactClean;
 
     const [rows] = await pool.query<UserRow[]>(
@@ -29,18 +29,20 @@ export const POST = async (request: NextRequest) => {
 
     if (Array.isArray(rows) && rows.length > 0) {
       const user = rows[0];
+
       await pool.query<ResultSetHeader>(
-        "INSERT INTO passRec (uuid,name,contact_number,email) VALUES(?, ?, ?, ?)",
+        'INSERT INTO passRec (uuid,name,contact_number,email) VALUES(?, ?, ?, ?)',
         [
-          user.uuid || "",
-          user.name || "",
-          user.contact_number || "",
-          user.email || "",
+          user.uuid || '',
+          user.name || '',
+          user.contact_number || '',
+          user.email || '',
         ]
       );
 
       if (emailClean) {
-        if (!process.env.RESEND_API_KEY) {
+        const apiKey = process.env.RESEND_API_KEY;
+        if (!apiKey) {
           console.error("Missing RESEND_API_KEY in environment variables");
           return NextResponse.json(
             { message: "Server email configuration error" },
@@ -48,12 +50,12 @@ export const POST = async (request: NextRequest) => {
           );
         }
 
-        // Initialized here so it doesn't crash during `npm run build`
-        const resend = new Resend(process.env.RESEND_API_KEY);
+        // Initialize Resend inside the request after verifying the key exists
+        const resend = new Resend(apiKey);
 
         const { data: emailData, error } = await resend.emails.send({
-          from: "onboarding@resend.dev",
-          to: "asad710931@gmail.com",
+          from: 'onboarding@resend.dev',
+          to: 'asad710931@gmail.com', // Remember to change to user.email once domain is verified
           subject: "Request for Password Change",
           react: createElement(EmailTemplate, {
             name: user.name,
@@ -71,23 +73,11 @@ export const POST = async (request: NextRequest) => {
 
       return NextResponse.json({ message: "Request successful" }, { status: 200 });
     } else {
-      const notFoundMsg = email
-        ? "This email doesn't exist"
-        : "This contact number doesn't exist";
+      const notFoundMsg = email ? "This email doesn't exist" : "This contact number doesn't exist";
       return NextResponse.json({ message: notFoundMsg }, { status: 401 });
     }
   } catch (error) {
-    console.error("Password reset error:", error);
+    console.error("Password recovery error:", error);
     return NextResponse.json({ message: "Request Failed" }, { status: 500 });
-  }
-};
-
-export const GET = async (request: NextRequest) => {
-  try {
-    const [rows] = await pool.query("SELECT * FROM passRec ORDER BY request_at DESC");
-    return NextResponse.json({ isLoggedIn: true, data: rows }, { status: 200 });
-  } catch (error) {
-    console.error("Error retrieving users:", error);
-    return NextResponse.json({ message: "Failed to retrieve users" }, { status: 500 });
   }
 };

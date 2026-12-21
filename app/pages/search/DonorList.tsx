@@ -32,8 +32,8 @@ export const DonerList = ({name,contact_number,state,blood_group,img_url,verify,
                     </div>
             <div className="flex flex-col gap-0 justify-center">
                 <span className="font-bold capitalize flex gap-1 text-sm"><p>{name}</p> <p className="bg-red-300 text-white px-1 rounded-sm">{blood_group}</p></span>
-                <span className="text-gray-500 uppercase">{state}</span>
-                <span className="font-bold text-sm">{contact_number}</span>
+                <span className="text-gray-400 uppercase">{state}</span>
+                <span className="font-bold">{contact_number}</span>
             </div>
         </div>
         <a href={`tel:${contact_number}`}>

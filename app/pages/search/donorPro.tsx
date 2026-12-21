@@ -62,7 +62,7 @@ export const DonorInfo = ({
 
           {/* Name & Blood Group Subtitle */}
  
-          <h2 className="mt-3 text-lg sm:text-xl font-bold text-slate-800 dark:text-white tracking-tight line-clamp-1">
+          <h2 className="mt-3 text-lg sm:text-xl font-bold text-slate-800 dark:text-white tracking-tight line-clamp-1 capitalize">
             {name}
           </h2>
           <p className="mt-1 mb-3 text-xs font-semibold uppercase tracking-wider text-rose-600 dark:text-rose-400 bg-rose-50 dark:bg-rose-950/50 px-3 py-0.5 rounded-full">

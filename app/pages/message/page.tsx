@@ -19,12 +19,15 @@ interface BloodRequest{
 }
 export default function Message() {
    const [user, setUser] = useState<{ isLoggedIn: boolean; data: any }>({ isLoggedIn: false, data: {} });
+   const [loading,setLoading]=useState<boolean>(false);
    const [dnForm,setForm]=useState<boolean>(false);
    const [requestView,setRequestView] = useState<string>('receive');
    const router = useRouter();
    useEffect(()=>{
       try {
-        fetch('/api/users/user').then((type)=>type.json()).then((user)=>{setUser(user)}).catch((err)=>{console.error("Error fetching user data:", err);});
+        setLoading(true);
+        fetch('/api/users/user').then((type)=>type.json()).then((user)=>{
+          setUser(user);setLoading(false)}).catch((err)=>{console.error("Error fetching user data:", err);});
          } catch (error) {
         
       }
@@ -87,6 +90,8 @@ export default function Message() {
       <BiRefresh size={30} />
     </button>
   </div>
+{!loading?(
+      <div className='w-[100%] max-w-[760px]'>
 
   {user.isLoggedIn ? (
     <div className='w-[100%] max-w-[760px] m-auto bg-white dark:bg-slate-900 border border-transparent dark:border-slate-800 rounded-xl'>
@@ -142,7 +147,7 @@ export default function Message() {
     </div>
   ) : (
     /* Logged Out State */
-    <div className='w-full flex flex-col justify-center items-center gap-3 mt-0 text-slate-800 dark:text-slate-200'>
+    <div className='w-full flex flex-col justify-center items-center py-15 px-5 gap-3 mt-0 text-slate-800 dark:text-slate-200'>
       <BiUser size={55} className='text-slate-600 dark:text-slate-400' />
       <h1 className='font-semibold text-lg text-center'>
         Please Log In to Send or Receive Requests
@@ -155,7 +160,12 @@ export default function Message() {
         <p className='font-bold'>Log In</p>
       </button>
     </div>
-  )}
+  )}</div>):( 
+  <div className="flex items-center justify-center space-x-1.5 py-4">
+      <span className="w-2.5 h-2.5 bg-red-600 rounded-full animate-bounce [animation-delay:-0.3s]" />
+      <span className="w-2.5 h-2.5 bg-red-600 rounded-full animate-bounce [animation-delay:-0.15s]" />
+      <span className="w-2.5 h-2.5 bg-red-600 rounded-full animate-bounce" />
+    </div>)}
 
   <NavBar />
 </main>

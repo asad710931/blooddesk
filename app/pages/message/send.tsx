@@ -42,7 +42,7 @@ export default function Send() {
     return (
          <div className="w-[100%] max-w-[760px] m-auto bg-white dark:bg-slate-900 border border-transparent dark:border-slate-800 p-4 rounded-lg text-slate-800 dark:text-slate-100">
          {loading ? (
-            <div className="flex flex-col items-center justify-center mt-60">
+            <div className="flex flex-col items-center justify-center mt-10">
                <DataLoading />
                <DataLoading />
                <DataLoading />

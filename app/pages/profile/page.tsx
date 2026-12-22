@@ -31,6 +31,7 @@ interface BloodDonationData {
 export default function Profile() {
   const targetRef = useRef<HTMLDivElement>(null);
   	const [user, setUser] = useState<{ isLoggedIn: boolean; data: any }>({ isLoggedIn: false, data: {} });
+    const [loading,setLoading]=useState<boolean>(false);
     const [bloodDonationIntel, setBloodDonationIntel] = useState<BloodDonationData[]>([]);
     const [proForm,setproForm]=useState(false);
     const [dnForm,setDnForm]=useState(false);
@@ -48,7 +49,8 @@ export default function Profile() {
     console.log("Fetching user and blood donation data...");
       try {
         //api/donation/count
-        fetch('/api/users/user').then((type)=>type.json()).then((user)=>{setUser(user)}).catch((err)=>{console.error("Error fetching user data:", err);});
+        setLoading(true)
+        fetch('/api/users/user').then((type)=>type.json()).then((user)=>{setUser(user);setLoading(false)}).catch((err)=>{console.error("Error fetching user data:", err);});
         // Fetch the blood donation data from the API
         fetch('/api/donation')
             .then((response) => response.json())
@@ -125,8 +127,8 @@ const imageSrc = photoPreview|| `/uploads/profile/${user?.data?.[0]?.img_url}`;
     return (
        <main className='w-full min-h-screen h-auto bg-gray-100 dark:bg-slate-950 text-slate-800 dark:text-slate-100'>
   <Header />
-
-  <div className='max-w-[850px] m-auto my-20 px-3 sm:px-0'>
+  {!loading?(
+     <div className='max-w-[850px] m-auto my-20 px-3 sm:px-0'>
     {/* Top Profile & Donation Tracker Card */}
     <div className='flex justify-around pt-5 pb-5 bg-white dark:bg-slate-900 border border-transparent dark:border-slate-800 rounded-lg mt-0 mb-3 shadow-sm'>
       <div className='chirt flex flex-col items-center justify-between border-b-3 border-red-300 dark:border-red-500/60 p-2 rounded-lg gap-2'>
@@ -333,7 +335,13 @@ const imageSrc = photoPreview|| `/uploads/profile/${user?.data?.[0]?.img_url}`;
         ))
       )}
     </div>
-  </div>
+     </div>
+  ):( 
+     <div className="flex items-center justify-center space-x-1.5 py-4">
+      <span className="w-2.5 h-2.5 bg-red-600 rounded-full animate-bounce [animation-delay:-0.3s]" />
+      <span className="w-2.5 h-2.5 bg-red-600 rounded-full animate-bounce [animation-delay:-0.15s]" />
+      <span className="w-2.5 h-2.5 bg-red-600 rounded-full animate-bounce" />
+    </div>)}
 
   <div className='w-[100%] mb-30'></div>
 

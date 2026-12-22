@@ -17,7 +17,7 @@ const nunito = Nunito({
 });
 
 export const metadata: Metadata = {
-  title: "Blood Donation App",
+  title: "Blood Donation System",
   description: "A community that shows up. Lifeline makes it easier to connect people who need blood with people ready to donate. One simple act can change everything.",
 };
 
@@ -29,7 +29,7 @@ export default function RootLayout({ children }: LayoutProps<"/">) {
       suppressHydrationWarning
     >
       <meta name="viewport" content="width=device-width, initial-scale=1" maximum-scale="1" user-scalable="no" />
-      <body className="min-h-full flex flex-col" suppressHydrationWarning>
+      <body className="h-full flex flex-col bg-gray-100 text-slate-800 dark:text-white dark:bg-slate-950" suppressHydrationWarning>
         {children}
       </body>
     </html>

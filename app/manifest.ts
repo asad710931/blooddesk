@@ -2,8 +2,8 @@ import type { MetadataRoute } from 'next'
 
 export default function manifest(): MetadataRoute.Manifest {
   return {
-    name: 'BloodDonors',
-    short_name: 'BDonor',
+    name: 'BloodDesk',
+    short_name: 'BDesk',
     description: '',
     start_url: '/',
     display: 'standalone',

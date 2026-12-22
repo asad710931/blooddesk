@@ -127,7 +127,7 @@ const imageSrc = photoPreview|| `/uploads/profile/${user?.data?.[0]?.img_url}`;
     return (
        <main className='w-full min-h-screen h-auto bg-gray-100 dark:bg-slate-950 text-slate-800 dark:text-slate-100'>
   <Header />
-  {!loading?(
+
      <div className='max-w-[850px] m-auto my-20 px-3 sm:px-0'>
     {/* Top Profile & Donation Tracker Card */}
     <div className='flex justify-around pt-5 pb-5 bg-white dark:bg-slate-900 border border-transparent dark:border-slate-800 rounded-lg mt-0 mb-3 shadow-sm'>
@@ -336,12 +336,7 @@ const imageSrc = photoPreview|| `/uploads/profile/${user?.data?.[0]?.img_url}`;
       )}
     </div>
      </div>
-  ):( 
-     <div className="flex items-center justify-center space-x-1.5 py-4">
-      <span className="w-2.5 h-2.5 bg-red-600 rounded-full animate-bounce [animation-delay:-0.3s]" />
-      <span className="w-2.5 h-2.5 bg-red-600 rounded-full animate-bounce [animation-delay:-0.15s]" />
-      <span className="w-2.5 h-2.5 bg-red-600 rounded-full animate-bounce" />
-    </div>)}
+
 
   <div className='w-[100%] mb-30'></div>
 

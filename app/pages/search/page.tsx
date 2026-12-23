@@ -208,7 +208,7 @@ export default function searchPage() {
     </div>
   </div>
 
-  <div className='max-w-[820px] m-auto gap-4 mt-60 z-90'>
+  <div className='max-w-[820px] m-auto gap-4 mt-80 z-90'>
     {loading ? (
       <div>
         <DonorLoading />

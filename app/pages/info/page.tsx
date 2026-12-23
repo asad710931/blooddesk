@@ -178,7 +178,7 @@ const handleLanguageChange=(lang:'en' | 'bn')=>{
     </div>
   </div>
 
-  <div className='mb-20'></div>
+  <div className='mb-40'></div>
 
   <NavBar />
 </main>

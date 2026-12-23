@@ -46,16 +46,16 @@ export default function Recived() {
     return (
             <div className="w-[100%] max-w-[760px] m-auto bg-white dark:bg-slate-900 border border-transparent dark:border-slate-800 p-4 rounded-lg text-slate-800 dark:text-slate-100">
                {loading ? (
-                  <div className="flex flex-col items-center justify-center mt-10">
+                  <div className="flex flex-col items-center justify-center ">
                      <DataLoading />
                      <DataLoading />
                      <DataLoading />
                      <DataLoading />
                   </div>
                ) : Array.isArray(BloodRequest) && BloodRequest.length > 0 ? (
-                  BloodRequest.map((request, index) => (
-                     <MsgItem key={request.id || index} request={request} username={user.data[0]?.name} />
-                  ))
+                           <div className="mt-10">{BloodRequest.map((request, index) => (
+                              <MsgItem key={request.id || index} request={request} username={user.data[0]?.name} />
+                           ))}</div>
                ) : (
                   <div className="flex flex-col items-center justify-center mt-30 text-gray-500 dark:text-slate-400 p-4 rounded-lg text-center">
                      <BiMessage size={100} className="text-gray-400 dark:text-slate-600" />

@@ -42,15 +42,21 @@ export default function MsgItem({request:{id,message,request_from,contact_number
     </div>
 
     <p className="mb-2 text-gray-700 dark:text-slate-300 flex items-center gap-1.5 text-sm">
-      <BiNote size={14} className="text-slate-500 dark:text-slate-400 shrink-0" />
-      <span>{message}</span>
+      {/* <BiNote size={14} className="text-slate-500 dark:text-slate-400 shrink-0" /> */}
+      <span className="text-sm font-semibold p-2 border-[0.1px] rounded-md">{message}</span>
     </p>
 
-    <div className="text-sm flex flex-wrap gap-1.5 justify-start items-center font-bold text-gray-700 dark:text-slate-300">
-      <BiMap size={14} className="text-slate-500 dark:text-slate-400 shrink-0" />
-      <p>{location},</p>
-      <BiTime size={14} className="text-slate-500 dark:text-slate-400 shrink-0" />
-      <p>{needby.split('T')[0]}</p>
+    <div className="text-sm flex flex gap-1.5 justify-between flex-wrap items-center font-bold text-gray-700 dark:text-slate-300">
+     <div className="flex items-center gap-1.5  py-1 px-2 bg-gray-200 rounded-sm dark:text-black">
+         <BiMap size={14} className="" />
+         <p>{location}</p>
+     </div>
+
+     <div className="flex items-center gap-1.5  py-1 px-2 bg-gray-200 rounded-sm dark:text-black">
+         <BiTime size={14} className="" />
+         <p>{needby.split('T')[0]}</p>
+      </div>
+
     </div>
   </div>
 

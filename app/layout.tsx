@@ -29,7 +29,7 @@ export default function RootLayout({ children }: LayoutProps<"/">) {
       suppressHydrationWarning
     >
       <meta name="viewport" content="width=device-width, initial-scale=1" maximum-scale="1" user-scalable="no" />
-      <body className="h-full flex flex-col bg-gray-100 text-slate-800 dark:text-white dark:bg-slate-950" suppressHydrationWarning>
+      <body className="h-auto flex flex-col bg-gray-100 text-slate-800 dark:text-white dark:bg-slate-950" suppressHydrationWarning>
         {children}
       </body>
     </html>

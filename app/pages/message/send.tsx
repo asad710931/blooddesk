@@ -24,7 +24,7 @@ export default function Recived() {
 
         fetch('/api/users/user').then((type)=>type.json()).then((user)=>{setUser(user)}).catch((err)=>{console.error("Error fetching user data:", err);});
 
-        fetch('/api/request')
+        fetch('/api/request/send/')
             .then((response) => response.json())
             .then((data) => {
                setBloodRequest(data || []);

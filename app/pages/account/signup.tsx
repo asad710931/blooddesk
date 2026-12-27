@@ -40,33 +40,40 @@ export const SingUp=()=>{
     });
     const [checked, setChecked] = useState(false); 
     const [error, setError] = useState<string | null>(null);
+    const [userIp, setUserIp] = useState<string | null>(null);
     const [loading,setLoading]=useState<boolean>(false);
 
   useEffect(() => {
-   // router.push('/');
-                     
+
    fetch("https://api.ipify.org/?format=json")
   .then(response => response.json())
   .then(data => {
-     fetch(`http://ip-api.com/json/${data.ip}`).then(d=>d.json()).then((data)=>{
-     setFormData({...formData,city:data.city,state:data.regionName,country:data.country,latitude:data.lat,longitude:data.lon})
-     })
+     setUserIp(data.ip);
   })
   .catch(error => console.error('Error fetching IP:', error));
   }, []);
 
-    const signUpHandler = async () => {
-        setLoading(true);
-
-        try {
-            const location = await getUserLocation();
-            setFormData({...formData,latitude:location.latitude,longitude:location.longitude})            
-        } catch (error:any) {
-            setError(error.message || "Failed to retrieve location.");
-            
-        }finally{
-            setLoading(false);
+ // Getting leolocation
+   const getGeoLocation=async(ip:string|null)=>{
+     try {
+        const geoUrl = await fetch(`http://ip-api.com/json/${ip}`);
+        const getGeoInfo = await geoUrl.json();
+        
+        return {
+            city:getGeoInfo.city,
+            state:getGeoInfo.regionName,
+            country:getGeoInfo.country
         }
+     } catch (error) {
+        console.log(error)
+        return null;
+     }
+
+   }
+
+    const signUpHandler = async () => {
+
+      
 
         if (formData.contact_number.length < 9 || formData.contact_number.length > 16) {
             setError('Contact Number can\'t be less than 9 digit');
@@ -89,6 +96,25 @@ export const SingUp=()=>{
             setError('Password must contain at least one letter and one number');
             return;
         }
+          try {
+            const location = await getUserLocation();
+            setFormData({...formData,latitude:location.latitude,longitude:location.longitude});
+            const geoData = await getGeoLocation(userIp);
+
+            if (geoData) {
+               setFormData({...formData,city:geoData.city,state:geoData.state,country:geoData.country});
+            }
+
+
+        } catch (error:any) {
+            setError(error.message || "Failed to retrieve location.");
+            
+        }finally{
+           // setLoading(false);
+        }
+
+        setLoading(true);
+        setError('Please Wait...')
         try {
             const response = await fetch('/api/users', {
                 method: 'POST',
@@ -122,8 +148,8 @@ export const SingUp=()=>{
                 <InputField label={" Full Name"} icon={<FaUser size={20} />} value={formData.name} type="text" placeholder="Write Your Full name" onChange={(e) => setFormData({ ...formData, name: e.target.value })} />
                 <InputField label={" Contact Number"} icon={<MdPhone size={20} />} value={formData.contact_number} type="tel" placeholder="+8801234567890" onChange={(e) => setFormData({ ...formData, contact_number: e.target.value })} />
                 <SelectOption disable={false} label={" Blood Group"} icon={<BiSolidDonateBlood size={20} />} value={formData.blood_group} options={['A+', 'A-', 'B+', 'B-', 'AB+', 'AB-', 'O+', 'O-']} onChange={(e) => setFormData({ ...formData, blood_group: e.target.value })} />
-                <InputField label={" Password"} icon={<MdPassword size={20} />} value={formData.password} type="password" placeholder="Enter your password" onChange={(e) => setFormData({ ...formData, password: e.target.value })} />
-                <InputField label={" Confirm Password"} icon={<MdPassword size={20} />} value={formData.confirm_password} type="password" placeholder="Confirm your password" onChange={(e) => setFormData({ ...formData, confirm_password: e.target.value })} />
+                <InputField label={" Password"} icon={<MdPassword size={20} />} passwordField={true} value={formData.password} type="password" placeholder="Enter your password" onChange={(e) => setFormData({ ...formData, password: e.target.value })} />
+                <InputField label={" Confirm Password"} icon={<MdPassword size={20} />} passwordField={true} value={formData.confirm_password} type="password" placeholder="Confirm your password" onChange={(e) => setFormData({ ...formData, confirm_password: e.target.value })} />
                 <div className="flex items-center mb-4">
                     <input type="checkbox" name="terms" id="terms" className="mr-2" checked={checked} onChange={(e) => setChecked(e.target.checked)} />
                     <label htmlFor="terms" className="">

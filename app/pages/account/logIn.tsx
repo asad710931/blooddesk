@@ -99,7 +99,7 @@ const handleLogin = async () => {
                 <h1 className='text-2xl font-bold text-center mb-5 mt-5'>Sign In</h1>
                 <div className='w-full'>
                     <InputField label={" Phone Number"} icon={<MdPhone size={20} />} type="tel" placeholder="Enter your phone number" value={formData.contact_number} onChange={(e) => setFormData({...formData, contact_number: e.target.value})}/>
-                    <InputField label={" Password"} icon={<MdPassword size={20} />} type="password" placeholder="Enter your password" value={formData.password} onChange={(e) => setFormData({...formData, password: e.target.value})}/>
+                    <InputField label={" Password"} icon={<MdPassword size={20} />} passwordField={true} type='password' placeholder="Enter your password" value={formData.password} onChange={(e) => setFormData({...formData, password: e.target.value})}/>
                     <span className='text-sm text-gray-500'>{status}</span>
                     <p>{formData.address}</p>
                     {!user.isLoggedIn? (<div className='flex gap-2 mt-4'> 

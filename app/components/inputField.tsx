@@ -1,3 +1,6 @@
+import { HtmlContext } from "next/dist/server/route-modules/pages/vendored/contexts/entrypoints";
+import { useState } from "react";
+import { FaEye, FaEyeSlash } from "react-icons/fa";
 import { JSX } from "react/jsx-runtime";
 
 interface InputFieldProps {
@@ -9,10 +12,23 @@ interface InputFieldProps {
     onChange: (e: React.ChangeEvent<HTMLInputElement>) => void;
     className?: string;
     disable?:boolean;
+    passwordField?:boolean;
 }
 
-export const InputField = ({disable=false, label='',icon=<></>, type="text", placeholder=label, value, onChange,
+export const InputField = ({disable=false, label='',icon=<></>, type="text",passwordField=false, placeholder=label, value, onChange,
 }: InputFieldProps) => {
+  const [fieldType,setFieldType] = useState<string>(type)
+  const [eye,setEye] = useState('')
+  const handlePass=()=>{
+    if(fieldType==='password'){
+
+      //alert('ok');
+     setFieldType('text');
+    }else{
+     // alert('not ok');
+       setFieldType('password');
+    }    
+  }
     return (
 <div className="mb-4">
   <label className="block text-gray-700 dark:text-slate-200 font-semibold mb-2 flex items-center">
@@ -20,7 +36,7 @@ export const InputField = ({disable=false, label='',icon=<></>, type="text", pla
   </label>
 
   <input
-    type={type}
+    type={fieldType}
     placeholder={placeholder}
     value={value}
     onChange={onChange}
@@ -31,7 +47,18 @@ export const InputField = ({disable=false, label='',icon=<></>, type="text", pla
     } w-[100%] px-2 py-2.5 rounded-md placeholder:text-gray-400 dark:placeholder:text-slate-400 focus:outline-none transition-colors`}
     disabled={disable}
   />
-</div>
+  {passwordField?(
+    <div className="relative top-[-35px]">
+      <button className="absolute right-3" onClick={(type)=>{handlePass()}} aria-label={fieldType=='password'?'Show Password':'Hide Password'}>
+       {fieldType=='password'?(<FaEye size={24}/>):(<FaEyeSlash size={24}/>)}
+      </button>
+      </div>
+)
+  
+  :''}
+  
+  
+   </div>
 
     );
 };  

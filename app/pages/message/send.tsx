@@ -15,7 +15,7 @@ interface BloodRequest{
 }
 
 
-export default function Recived() {
+export default function Send() {
     const [user, setUser] = useState<{ isLoggedIn: boolean; data: any }>({ isLoggedIn: false, data: {} });
    const [BloodRequest, setBloodRequest] = useState<BloodRequest[]>([]);
    const [loading,setLoading]=useState<Boolean>(true)
@@ -24,7 +24,7 @@ export default function Recived() {
 
         fetch('/api/users/user').then((type)=>type.json()).then((user)=>{setUser(user)}).catch((err)=>{console.error("Error fetching user data:", err);});
 
-        fetch('/api/request/send/')
+        fetch('/api/request/send')
             .then((response) => response.json())
             .then((data) => {
                setBloodRequest(data || []);
